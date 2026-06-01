@@ -12,7 +12,7 @@ using RCBakeryFullStack.Data;
 namespace RCBakeryFullStack.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260601093731_InitialCreate")]
+    [Migration("20260601100017_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

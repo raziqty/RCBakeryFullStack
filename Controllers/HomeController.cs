@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using RCBakeryFullStack.Data;
 using RCBakeryFullStack.Models;
 using System.Diagnostics;
 
@@ -6,20 +7,30 @@ namespace RCBakeryFullStack.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly ApplicationDbContext _context;
+
+        public HomeController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
         public IActionResult Index()
         {
             return View();
         }
 
-        public IActionResult Privacy()
+        [HttpPost]
+        public IActionResult SubmitOrder(OrderRequest request)
         {
-            return View();
-        }
+            if (ModelState.IsValid)
+            {
+                _context.Orders.Add(request);
+                _context.SaveChanges();
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+                TempData["SuccessMessage"] = "Order received! We are reviewing your request and will send you a confirmation email shortly.";
+                return RedirectToAction("Index");
+            }
+            return View("Index", request);
         }
     }
 }
