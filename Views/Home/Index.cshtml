@@ -1,8 +1,64 @@
-﻿@{
+﻿@model RCBakeryFullStack.Models.OrderRequest
+@{
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center mt-4">
+    <h1 class="display-4" style="font-family: 'Georgia', serif; color: #d2691e;">RCBakery</h1>
+    <p class="lead">Freshly baked breads, artisan pastries, and custom cakes made with love.</p>
+    <hr />
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6">
+            <h2 style="color: #8b4513;">Our Specialties</h2>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Classic French Macarons</h5>
+                    <p class="card-text">Delicate almond meringue shells with rich buttercream fillings.</p>
+                </div>
+            </div>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Artisan Sourdough</h5>
+                    <p class="card-text">Crispy crust with a soft, perfectly chewy center. Baked fresh daily.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h2 style="color: #8b4513;">Place an Inquiry</h2>
+            
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+            }
+
+            <form asp-action="SubmitOrder" method="post">
+                <div class="mb-3">
+                    <label asp-for="CustomerName" class="form-label">Full Name</label>
+                    <input asp-for="CustomerName" class="form-control" placeholder="Your Name" required>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CustomerEmail" class="form-label">Email Address</label>
+                    <input asp-for="CustomerEmail" type="email" class="form-control" placeholder="name@example.com" required>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="OrderType" class="form-label">What are you looking for?</label>
+                    <select asp-for="OrderType" class="form-select">
+                        <option selected>Choose...</option>
+                        <option value="Custom Cake">Custom Cake</option>
+                        <option value="Pastry Box">Pastry Box</option>
+                        <option value="Catering">Catering</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="OrderDetails" class="form-label">Order Details</label>
+                    <textarea asp-for="OrderDetails" class="form-control" rows="4" placeholder="Tell us about your theme, flavors, or allergies..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="background-color: #d2691e; border-color: #d2691e;">Submit Request</button>
+            </form>
+        </div>
+    </div>
 </div>
